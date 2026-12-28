@@ -5,10 +5,10 @@ const SOCIALS = {
 };
 document.querySelectorAll("[data-social]").forEach(link=>{
   const platform=link.dataset.social;
-  link.href=SOCIALS[platform];
-  link.addEventListener("click",e=>{
-    if(!SOCIALS[platform] || SOCIALS[platform].includes("YOUR_")){e.preventDefault();alert("Add your "+platform+" profile URL in script.js first.");}
-  });
+  if(SOCIALS[platform]) link.href=SOCIALS[platform];
+  else { link.removeAttribute("href"); link.addEventListener("click",e=>e.preventDefault()); }
+  link.target="_blank";
+  link.rel="noopener noreferrer";
 });
 const list=Array.isArray(window.VOLT_PRODUCTS)?window.VOLT_PRODUCTS:[];
 const products=document.getElementById("products");
