@@ -1,14 +1,13 @@
 // Add your social profile URLs below. Keep the https://
 const SOCIALS = {
-  instagram: "https://www.instagram.com/YOUR_USERNAME/",
-  tiktok: "https://www.tiktok.com/@YOUR_USERNAME",
-  facebook: "https://www.facebook.com/YOUR_PAGE"
+  instagram: "https://www.instagram.com/voltsupply7/",
+  tiktok: "https://www.tiktok.com/@adam8193810?lang=en",
 };
 document.querySelectorAll("[data-social]").forEach(link=>{
   const platform=link.dataset.social;
   link.href=SOCIALS[platform];
   link.addEventListener("click",e=>{
-    if(SOCIALS[platform].includes("YOUR_")){e.preventDefault();alert("Add your "+platform+" profile URL in script.js first.");}
+    if(!SOCIALS[platform] || SOCIALS[platform].includes("YOUR_")){e.preventDefault();alert("Add your "+platform+" profile URL in script.js first.");}
   });
 });
 const list=Array.isArray(window.VOLT_PRODUCTS)?window.VOLT_PRODUCTS:[];
