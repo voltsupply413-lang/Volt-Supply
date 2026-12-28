@@ -60,3 +60,5 @@
 @keyframes volt-emblem{0%,100%{box-shadow:0 0 28px #d9b90035,inset 0 0 30px #d9b90015}50%{box-shadow:0 0 55px #d9b90065,inset 0 0 45px #d9b90035}}
 @media(prefers-reduced-motion:reduce){.hero-bg:before,.hero:before,.hero:after,.vs-emblem{animation:none}}
 @media(max-width:750px){.hero:before{width:300px;height:300px;right:-12%}.hero:after{font-size:240px;right:8%}}
+
+.hero-brandline{margin-top:18px;color:#f5d600;font:800 16px 'Barlow Condensed',sans-serif;letter-spacing:5px;text-shadow:0 0 18px #f5d60035}.hero-brandline span{display:inline-block;margin-left:8px;color:#fff0a0;animation:volt-flash 6s ease-in-out infinite}
