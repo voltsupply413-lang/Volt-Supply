@@ -8,3 +8,28 @@
 .vs-emblem-letters{font:900 clamp(80px,14vw,190px)/1 'Barlow Condensed',sans-serif;letter-spacing:-.12em;padding-right:.12em;color:#f5d600;text-shadow:0 5px 0 #7c6500,0 0 20px #ffdf0055}
 .vs-emblem-bolt{position:absolute;font:900 clamp(55px,9vw,115px)/1 'Barlow Condensed',sans-serif;color:#fff3a0;text-shadow:0 0 16px #ffd900;transform:rotate(-14deg);right:13%;top:5%}
 @media(max-width:750px){.brand{width:70px}.vs-logo{width:52px;height:48px;font-size:24px}.hero-mark{right:-5%;width:48%;opacity:1}.vs-emblem{border-width:5px}}
+
+/* Personal saved bag: stored only in each visitor's own browser storage. */
+.nav{gap:18px}
+.bag-button{background:#f5d600;color:#080808;border:1px solid #f5d600;padding:12px 17px;font-size:11px;font-weight:800;letter-spacing:1.3px;cursor:pointer;white-space:nowrap}
+.bag-button span{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;margin-left:8px;padding:0 5px;border-radius:50%;background:#080808;color:#f5d600;font-size:10px}
+.bag-button:hover{background:#ffe733}
+.bag-panel{position:fixed;z-index:31;right:0;top:0;height:100dvh;width:min(420px,92vw);background:#101010;border-left:1px solid #5b531b;padding:28px;transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-20px 0 60px #0008}
+.bag-panel.open{transform:translateX(0)}
+.bag-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #302b17;padding-bottom:15px}
+.bag-head h2{font:800 38px 'Barlow Condensed',sans-serif;margin:0;color:#f5d600}
+.bag-head button{background:none;border:0;color:#fff;font-size:30px;cursor:pointer}
+.bag-note{font-size:11px;color:#999;line-height:1.6}
+.bag-items{overflow:auto;flex:1}
+.bag-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0;border-bottom:1px solid #28261b}
+.bag-item strong{display:block;font:700 21px 'Barlow Condensed',sans-serif}
+.bag-item small{display:block;color:#f5d600;font-size:11px;margin-top:5px}
+.bag-item button,.bag-clear{background:transparent;border:1px solid #5b531b;color:#f5d600;padding:10px 12px;font-size:10px;text-transform:uppercase;letter-spacing:1px;cursor:pointer}
+.bag-empty{font-size:13px;color:#888;padding:20px 0}
+.bag-clear{margin-top:18px;width:100%}
+.bag-clear:hover,.bag-item button:hover{background:#f5d600;color:#080808}
+.bag-backdrop{position:fixed;inset:0;background:#000a;z-index:30;display:none}
+.bag-backdrop.open{display:block}
+.add-to-bag{background:#f5d600;color:#080808;cursor:pointer}
+.add-to-bag:hover{background:#ffe733;color:#080808}
+@media(max-width:750px){.nav{gap:8px}.bag-button{padding:10px 11px;font-size:10px}.bag-panel{padding:22px}}
