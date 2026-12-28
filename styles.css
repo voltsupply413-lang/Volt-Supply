@@ -33,3 +33,30 @@
 .add-to-bag{background:#f5d600;color:#080808;cursor:pointer}
 .add-to-bag:hover{background:#ffe733;color:#080808}
 @media(max-width:750px){.nav{gap:8px}.bag-button{padding:10px 11px;font-size:10px}.bag-panel{padding:22px}}
+
+
+/* VOLT LIVE HERO — animated electric-gold atmosphere, no oversized blurry banner */
+.hero{isolation:isolate;background:#050505}
+.hero-bg{inset:0;opacity:1;background:
+ radial-gradient(ellipse at 78% 48%,#c6a90018 0%,transparent 35%),
+ linear-gradient(115deg,#050505 8%,#090906 52%,#171300 100%);overflow:hidden}
+.hero-bg:before{content:"";position:absolute;inset:-35%;
+ background:
+  linear-gradient(118deg,transparent 39%,#f6d60008 40%,#f6d60020 41%,transparent 42%),
+  linear-gradient(118deg,transparent 54%,#f6d60012 55%,#f6d6002b 56%,transparent 57%),
+  radial-gradient(circle at 70% 45%,#f5d60016 0,transparent 27%),
+  repeating-linear-gradient(115deg,transparent 0 95px,#f4d50008 97px,#f4d50008 99px,transparent 101px 180px);
+ transform:translateX(-7%);animation:volt-drift 18s ease-in-out infinite alternate}
+.hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050505 4%,#050505cc 36%,transparent 74%),linear-gradient(0deg,#050505 0%,transparent 22%,transparent 80%,#05050555 100%)}
+.hero:before{content:"";position:absolute;width:520px;height:520px;right:4%;top:50%;transform:translateY(-50%);border:1px solid #f5d60022;border-radius:50%;box-shadow:0 0 0 35px #f5d60008,0 0 0 90px #f5d60005;animation:volt-pulse 6s ease-in-out infinite;z-index:0}
+.hero:after{content:"ϟ";position:absolute;right:19%;top:50%;transform:translateY(-50%) rotate(12deg);font:900 370px/.8 'Barlow Condensed',sans-serif;color:#f5d6000a;text-shadow:0 0 60px #f5d60012;animation:volt-flash 9s ease-in-out infinite;z-index:0;pointer-events:none}
+.hero-copy{z-index:2}
+.hero-mark{z-index:1;filter:drop-shadow(0 0 28px #e8c60025)}
+.vs-emblem{animation:volt-emblem 7s ease-in-out infinite}
+.hero h1 em{text-shadow:0 0 28px #f5d60035}
+@keyframes volt-drift{0%{transform:translateX(-9%) translateY(-2%)}100%{transform:translateX(8%) translateY(2%)}}
+@keyframes volt-pulse{0%,100%{opacity:.45;scale:.96}50%{opacity:1;scale:1.04}}
+@keyframes volt-flash{0%,88%,100%{opacity:.5}90%{opacity:.9}92%{opacity:.35}94%{opacity:.75}}
+@keyframes volt-emblem{0%,100%{box-shadow:0 0 28px #d9b90035,inset 0 0 30px #d9b90015}50%{box-shadow:0 0 55px #d9b90065,inset 0 0 45px #d9b90035}}
+@media(prefers-reduced-motion:reduce){.hero-bg:before,.hero:before,.hero:after,.vs-emblem{animation:none}}
+@media(max-width:750px){.hero:before{width:300px;height:300px;right:-12%}.hero:after{font-size:240px;right:8%}}
