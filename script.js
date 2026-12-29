@@ -33,3 +33,18 @@ document.addEventListener("DOMContentLoaded",()=>{
   }),{threshold:.14,rootMargin:"0px 0px -35px 0px"});
   targets.forEach(el=>io.observe(el));
 });
+
+
+/* FIXED SCROLL REVEAL: initialize once, support dynamically filtered products, replay both directions. */
+(()=>{
+  const selector=".section-head,.product,.about-intro,.about-slide,.reviews-head,.reviews-feature,.reviews-foot,.contact .eyebrow,.contact h2,.contact>p,.contact .socials";
+  document.querySelectorAll(".volt-reveal").forEach(el=>el.classList.remove("volt-reveal","is-visible"));
+  if(!("IntersectionObserver" in window)){document.querySelectorAll(selector).forEach(el=>el.classList.add("scroll-pop-in"));return;}
+  const popObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>entry.target.classList.toggle("scroll-pop-in",entry.isIntersecting));
+  },{threshold:0.08,rootMargin:"0px 0px -10px 0px"});
+  const watch=el=>{if(!el.classList.contains("scroll-pop"))el.classList.add("scroll-pop");popObserver.observe(el)};
+  document.querySelectorAll(selector).forEach(watch);
+  const productGrid=document.getElementById("products");
+  if(productGrid)new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===1){if(node.matches(selector))watch(node);node.querySelectorAll(selector).forEach(watch)}}))).observe(productGrid,{childList:true});
+})();
