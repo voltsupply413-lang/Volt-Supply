@@ -422,3 +422,19 @@ footer{border-top-color:#ffffff12}
 /* SHOW THE DM-TO-BUY MESSAGE UNDER THE HERO SLOGAN */
 .hero .hero-copy .hero-note{display:block!important;margin:0 0 24px;color:#f5d600;font-size:11px;font-weight:700;letter-spacing:1.8px;line-height:1.5;text-transform:uppercase}
 @media(max-width:750px){.hero .hero-copy .hero-note{font-size:10px;letter-spacing:1.4px;margin-bottom:22px}}
+
+
+/* AMAZON-STYLE COMPACT PRODUCT GRID — mobile-first, small two-column product tiles */
+.products{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.product{min-width:0}
+.product-image{height:auto;aspect-ratio:1/1.08}
+.product-info{padding:14px}
+.product-info h3{font-size:clamp(16px,1.7vw,22px);line-height:1.1;margin:0}
+.product-info p{display:none!important}
+.product-info .price{margin-top:8px;font-size:13px}
+.product-info .quantity{display:none!important}
+.product .add-to-bag{display:none!important}
+.product .ask:not(.add-to-bag){margin-top:10px;padding:10px 8px;min-height:38px;font-size:9px;letter-spacing:.7px}
+@media(max-width:900px){.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+@media(max-width:650px){.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-image{aspect-ratio:1/1.05}.product-info{padding:11px}.product-info h3{font-size:17px;line-height:1.12}.product-info .price{font-size:12px;margin-top:7px}.product .ask:not(.add-to-bag){min-height:36px;padding:9px 5px;font-size:8px;letter-spacing:.4px}}
+@media(max-width:390px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}.product-image{height:auto;aspect-ratio:1/1.08}.product-info{padding:10px}.product-info h3{font-size:15px}.product .ask:not(.add-to-bag){font-size:8px}}
