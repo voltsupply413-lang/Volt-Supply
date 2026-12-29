@@ -142,3 +142,12 @@ body{background:#070707}
 .back-top:hover{background:#ffe733}
 @media(max-width:750px){.hero{min-height:620px;padding-top:80px;padding-bottom:90px}.hero h1{font-size:clamp(65px,16vw,105px)}.hero-mark{right:-9%;width:52%;opacity:.48}.section{padding-top:80px;padding-bottom:80px}.products{grid-template-columns:1fr 1fr;gap:12px}.product-image{height:240px}.product-info{padding:16px}.product-info h3{font-size:24px}.product .ask{font-size:9px;padding:12px 8px}.shop-tools{flex-wrap:wrap;gap:10px}.sort-control{order:3}.shop-count{margin-left:auto}}
 @media(max-width:460px){.products{grid-template-columns:1fr}.product-image{height:300px}.hero-mark{opacity:.25}.hero h1 em{-webkit-text-stroke:.8px #f5d600}.sort-control select{max-width:130px}.category-filters{gap:6px}.filter-chip{padding:10px 12px;font-size:8px}}
+
+
+/* Logo hover: tilt and energize the VS mark with a smooth, premium motion */
+.brand{perspective:500px}
+.vs-logo{transform:rotate(0deg) skewX(0deg) scale(1);transform-origin:center;transition:transform .42s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,background .35s ease,border-color .35s ease}
+.brand:hover .vs-logo,.brand:focus-visible .vs-logo{transform:rotate(-12deg) skewX(-4deg) scale(1.08);box-shadow:0 0 22px #f5d60066,0 7px 0 #8e780b;border-color:#fff0a0;background:#121000}
+.brand:hover .vs-bolt,.brand:focus-visible .vs-bolt{transform:rotate(-24deg) translate(2px,-2px);text-shadow:0 0 14px #ffd900;transition:transform .42s cubic-bezier(.2,.8,.2,1),text-shadow .3s ease}
+.brand .vs-bolt{transition:transform .42s cubic-bezier(.2,.8,.2,1),text-shadow .3s ease}
+@media(prefers-reduced-motion:reduce){.vs-logo,.brand .vs-bolt{transition:none}}
