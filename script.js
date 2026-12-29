@@ -15,7 +15,7 @@ const menu=document.querySelector(".menu"),nav=document.querySelector(".nav nav"
 
 /* Single scroll-pop observer: replay on every enter/exit; includes products rendered later. */
 (()=>{
- const selector=".section-head,.product,.about-intro,.about-slide,.reviews-head,.reviews-feature,.reviews-foot,.contact .eyebrow,.contact h2,.contact>p,.contact .socials";
+ const selector=".section-head,.about-intro,.about-slide,.reviews-head,.reviews-feature,.reviews-foot,.contact .eyebrow,.contact h2,.contact>p,.contact .socials";
  const reveal=el=>{el.classList.add("scroll-pop");observer.observe(el)};
  if(!("IntersectionObserver" in window)){document.querySelectorAll(selector).forEach(el=>el.classList.add("scroll-pop","scroll-pop-in"));return;}
  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{entry.target.classList.toggle("scroll-pop-in",entry.isIntersecting)}),{threshold:0.03,rootMargin:"0px 0px 0px 0px"});
@@ -25,3 +25,7 @@ const menu=document.querySelector(".menu"),nav=document.querySelector(".nav nav"
 
 // Direct pointer tilt on header brand; no reliance on external CSS hover/cache.
 (()=>{const brand=document.querySelector('header.nav a.brand'),logo=brand?.querySelector('.vs-logo'),bolt=brand?.querySelector('.vs-bolt');if(!brand||!logo)return;brand.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=brand.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;logo.style.transform='rotate('+(-12+x*24)+'deg) rotateX('+(-y*12)+'deg) scale(1.13)';logo.style.boxShadow='0 0 32px #f5d60099,0 8px 0 #8e780b';logo.style.borderColor='#fff2a6';logo.style.background='#201900';if(bolt)bolt.style.transform='rotate(-35deg) translate(4px,-4px) scale(1.2)'});const reset=()=>{logo.style.transform='';logo.style.boxShadow='';logo.style.borderColor='';logo.style.background='';if(bolt)bolt.style.transform=''};brand.addEventListener('pointerleave',reset);brand.addEventListener('blur',reset);brand.addEventListener('focus',()=>{logo.style.transform='rotate(-18deg) scale(1.12)'});})();
+
+
+// Lightweight UX refinements: don't animate product cards into hidden states; use smooth mobile nav.
+(()=>{const nav=document.querySelector('.nav');let last=0;window.addEventListener('scroll',()=>{const y=window.scrollY;if(nav)nav.style.boxShadow=y>12?'0 8px 24px #0005':'none';last=y},{passive:true});document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const target=document.querySelector(a.getAttribute('href'));if(target&&target.id)target.style.scrollMarginTop='88px'}));})();
