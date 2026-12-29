@@ -586,3 +586,16 @@ footer span{font-size:8px;letter-spacing:1.4px;color:#77746a}
  footer{padding:20px 22px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.product,.product-image img,.nav nav a:after{transition:none}}
+
+
+/* v24 palette override: muted Volt gold, never neon yellow */
+:root{--volt-gold:#b9a15a;--volt-gold-light:#d6c58a}
+.eyebrow,.hero h1 em,h2 em,.hero-brandline span,.hero-proof .proof-dot,.hero-note strong,.promise-mark,.drop-heading .eyebrow,.drop-heading h2 em,.drop-line,.product-info .price,.campaign-word,.campaign-copy .eyebrow,.campaign-copy h2 em,.slide-number,.reviews-stars,.reviews-stamp span,.socials a span,footer a,.bag-head h2,.bag-item small,.bag-item button,.bag-clear{color:#b9a15a!important}
+.nav-cta,.button.gold,.announcement,.filter-chip.active,.product .ask:not(.add-to-bag),.socials a:first-child,.modal-socials a:first-child,.back-top{background:#b9a15a!important;border-color:#b9a15a!important;color:#080808!important}
+.vs-logo,.vs-emblem{border-color:#b9a15a!important;color:#b9a15a!important}
+.vs-emblem-letters,.campaign-word{color:#b9a15a!important;text-shadow:0 0 20px #b9a15a22!important}
+.vs-emblem-bolt,.vs-logo .vs-bolt{color:#d6c58a!important;text-shadow:0 0 10px #b9a15a33!important}
+.product:hover,.nav-cta:hover,.ask:hover,.bag-button:hover{border-color:#b9a15a!important}
+.bag-button,.add-to-bag{background:#b9a15a!important;border-color:#b9a15a!important;color:#080808!important}
+.bag-button span{background:#080808!important;color:#b9a15a!important}
+.hero:before,.campaign-ring{border-color:#b9a15a22!important}
