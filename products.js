@@ -6,6 +6,12 @@ window.VOLT_PRODUCTS = [
     price: "$120",
     quantity: 2,
     category: "accessories",
-    image: "https://www.davidjones.com/productimages/medium/1/2658251_22809756_14155267.jpg"
+    image: "https://www.davidjones.com/productimages/medium/1/2658251_22809756_14155267.jpg",
+    images: [
+      "https://www.davidjones.com/productimages/medium/1/2658251_22809756_14155267.jpg",
+      "https://www.davidjones.com/productimages/medium/2/2658251_22809756_14155268.jpg",
+      "https://www.davidjones.com/productimages/medium/2/2658251_22809756_14155269.jpg",
+      "https://www.davidjones.com/productimages/medium/2/2658251_22809756_14155270.jpg"
+    ]
   }
 ];
