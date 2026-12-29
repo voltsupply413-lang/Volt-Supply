@@ -308,3 +308,61 @@ footer{border-top-color:#ffffff12}
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .scroll-pop{opacity:1;transform:none;filter:none}
 }
+
+
+/* MOBILE FINISH — responsive spacing, thumb-friendly controls, safe-area support */
+@media(max-width:750px){
+  body{padding-bottom:env(safe-area-inset-bottom)}
+  .nav{padding-left:max(5%,env(safe-area-inset-left));padding-right:max(5%,env(safe-area-inset-right));gap:10px}
+  .brand{flex:0 0 58px;width:58px;height:68px}
+  .bag-button,.menu{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .bag-button{padding:10px 12px;gap:2px}
+  .menu{padding:8px;line-height:1}
+  .nav nav{z-index:12;box-shadow:0 16px 30px #0009;border-top:1px solid #29261b}
+  .nav nav a{min-height:44px;display:flex;align-items:center}
+  .hero{overflow:hidden}
+  .hero-copy{width:100%;max-width:100%;z-index:2}
+  .hero-mark{pointer-events:none;right:-12%;width:48%;opacity:.18}
+  .hero-bottom{gap:12px}
+  .shop-tools{grid-template-columns:minmax(0,1fr) auto}
+  .shop-search{grid-column:1/-1;width:100%;min-height:48px}
+  .sort-control{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:1px}
+  .sort-control select{max-width:145px;min-height:42px;background:#111;color:#f7f6f2;border:1px solid #292929;padding:0 10px}
+  .shop-count{justify-self:end}
+  .filter-chip{min-height:48px}
+  .product .ask{min-height:44px;display:flex;align-items:center;justify-content:center}
+  .about-track{scroll-padding-inline:2px;-webkit-overflow-scrolling:touch}
+  .about-slide{scroll-snap-stop:always}
+  .socials a{min-height:48px;display:flex;align-items:center;justify-content:center}
+  .bag-panel{height:100vh;height:100dvh;padding-top:max(22px,env(safe-area-inset-top));padding-bottom:max(22px,env(safe-area-inset-bottom))}
+  .bag-head button,.close{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
+  .bag-item button,.bag-clear,.modal-socials a{min-height:44px}
+  .modal{padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));overflow-y:auto}
+  .modal-panel{padding:32px 22px 24px;max-height:calc(100dvh - 32px);overflow-y:auto}
+  footer{padding-left:max(6%,env(safe-area-inset-left));padding-right:max(6%,env(safe-area-inset-right))}
+}
+@media(max-width:390px){
+  .hero{min-height:540px;padding-left:5%;padding-right:5%}
+  .hero h1{font-size:clamp(56px,15.8vw,66px);letter-spacing:-1.5px}
+  .hero .intro{font-size:13px;max-width:290px}
+  .hero .button{max-width:100%;padding:15px 13px;font-size:9px;letter-spacing:.8px}
+  .hero-bottom{font-size:7px;letter-spacing:1px}
+  .products{grid-template-columns:1fr}
+  .product-image{height:240px}
+  .product-info{padding:18px}
+  .product-info h3{font-size:25px}
+  .product-info p{font-size:12px}
+  .product .ask{font-size:10px;letter-spacing:1px}
+  .category-filters{gap:5px}
+  .filter-chip{font-size:11px;min-height:48px;padding:12px}
+  .section-head h2{font-size:47px}
+  .reviews-head{display:block}
+  .reviews-stars{text-align:left;margin-top:20px}
+  .reviews-feature{grid-template-columns:34px 1fr;gap:14px;padding:22px 16px}
+  .reviews-stamp{display:none}
+  footer{justify-content:center;text-align:center}
+}
+@media(hover:none){
+  .product:hover,.filter-chip:hover,.about-slide:hover,.socials a:hover{transform:none}
+  .product:hover .product-image img{transform:none}
+}
