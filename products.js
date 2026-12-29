@@ -1,5 +1,10 @@
-// Add products here. Copy this example and change the details.
-// image can be a path like "assets/item-1.jpg" or left blank for the lightning placeholder.
+// Volt Supply product listings
 window.VOLT_PRODUCTS = [
-  // { name: "Product Name", description: "Short description", price: "DM for price", image: "assets/item-1.jpg" },
+  {
+    name: "CHANEL Irregular Two Tone Black & Pink Sunglasses",
+    description: "Black frame, pink temples, and dark grey lenses. Stylish statement eyewear.",
+    price: "$120",
+    category: "accessories",
+    image: "https://www.davidjones.com/productimages/medium/1/2658251_22809756_14155267.jpg"
+  }
 ];
