@@ -366,3 +366,38 @@ footer{border-top-color:#ffffff12}
   .product:hover,.filter-chip:hover,.about-slide:hover,.socials a:hover{transform:none}
   .product:hover .product-image img{transform:none}
 }
+
+
+/* NAV LINK MOTION — match the Volt Supply VS logo tilt, preserve underline */
+.nav nav a{
+  display:inline-block;
+  position:relative;
+  transform-origin:center center;
+  transition:transform .38s cubic-bezier(.2,.9,.25,1),color .25s,text-shadow .25s;
+  will-change:transform;
+}
+.nav nav a:hover,
+.nav nav a:focus-visible{
+  transform:rotate(-8deg) skewX(-3deg) scale(1.08);
+  color:#fff2a6;
+  text-shadow:0 0 14px #f5d60055;
+}
+.nav nav a:active{transform:rotate(-5deg) scale(1.03)}
+.nav nav a:after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:100%;
+  bottom:-8px;
+  height:1px;
+  background:#f5d600;
+  transition:right .24s cubic-bezier(.2,.9,.25,1);
+}
+.nav nav a:hover:after,
+.nav nav a:focus-visible:after{right:0}
+@media(hover:none){
+  .nav nav a:hover{transform:none;text-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .nav nav a,.nav nav a:after{transition:none!important}
+}
