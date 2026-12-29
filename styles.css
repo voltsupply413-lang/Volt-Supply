@@ -97,3 +97,48 @@
 .product:nth-child(3n+2){--pop-delay:90ms}.product:nth-child(3n+3){--pop-delay:170ms}
 .about-slide.scroll-pop:nth-child(2){transition-delay:100ms}.about-slide.scroll-pop:nth-child(3){transition-delay:180ms}
 @media(prefers-reduced-motion:reduce){.scroll-pop{opacity:1;transform:none;filter:none;transition:none;will-change:auto}}
+
+
+/* VOLT SUPPLY — high-impact editorial redesign & shopping controls */
+:root{color-scheme:dark}
+body{background:#070707}
+.hero{min-height:min(760px,calc(100svh - 110px));padding-top:110px;padding-bottom:110px}
+.hero-copy{max-width:660px}
+.hero h1{font-size:clamp(76px,11vw,148px);letter-spacing:-.035em}
+.hero h1 em{color:transparent;-webkit-text-stroke:1px #f5d600;text-shadow:0 0 24px #f5d60020}
+.hero .intro{font-size:15px;max-width:420px}
+.hero-brandline{font-size:12px;letter-spacing:3px;color:#aaa}
+.hero-brandline span{color:#f5d600;font-size:20px}
+.hero-mark{right:5%;width:min(37%,460px)}
+.vs-emblem{border-width:3px;background:radial-gradient(circle,#191500 0,#050505 72%);box-shadow:0 0 70px #d9b90022,inset 0 0 45px #d9b90018}
+.vs-emblem-letters{font-size:clamp(100px,16vw,220px);letter-spacing:-.12em}
+.vs-emblem-bolt{font-size:clamp(65px,10vw,140px)}
+.vs-emblem-name{font-size:clamp(15px,2.6vw,29px);letter-spacing:5px}
+.hero-bottom{border-top:1px solid #ffffff16;padding-top:15px}
+.section{padding-top:115px;padding-bottom:115px}
+.section-head h2{font-size:clamp(54px,7vw,84px);letter-spacing:-.025em}
+.section-head>p{max-width:320px}
+.shop-tools{border-color:#39331a}
+.sort-control{display:flex;align-items:center;gap:8px;color:#777;font-size:9px;letter-spacing:1.4px}
+.sort-control select{background:#111;color:#f5d600;border:1px solid #39331a;padding:10px 12px;font:10px Inter,sans-serif;outline:none}
+.category-filters{display:flex;gap:9px;flex-wrap:wrap;margin:-8px 0 25px}
+.filter-chip{background:#101010;border:1px solid #302b17;color:#aaa;padding:11px 17px;font-size:9px;font-weight:700;letter-spacing:1.5px;cursor:pointer;transition:.2s}
+.filter-chip:hover,.filter-chip.active{background:#f5d600;border-color:#f5d600;color:#080808}
+.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.product{background:#0d0d0d;border-color:#252318}
+.product-image{height:clamp(230px,27vw,380px);background:radial-gradient(circle at 50% 45%,#24200c,#101010 65%)}
+.product-info{padding:25px}
+.product-info h3{font-size:29px}
+.product-info .price{font:700 15px Inter,sans-serif;color:#f5d600}
+.product .ask{padding:15px}
+.about{background:linear-gradient(120deg,#111 0%,#090909 75%)}
+.about-intro h2{font-size:clamp(48px,6vw,76px)}
+.about-slide{background:linear-gradient(145deg,#171717,#090909);border-color:#282318}
+.reviews{background:#090909}
+.contact{padding-top:130px;padding-bottom:130px}
+.contact h2{font-size:clamp(55px,8vw,100px)}
+.back-top{position:fixed;right:22px;bottom:22px;z-index:15;width:44px;height:44px;background:#f5d600;color:#080808;border:0;font-size:21px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:.2s}
+.back-top.visible{opacity:1;pointer-events:auto;transform:none}
+.back-top:hover{background:#ffe733}
+@media(max-width:750px){.hero{min-height:620px;padding-top:80px;padding-bottom:90px}.hero h1{font-size:clamp(65px,16vw,105px)}.hero-mark{right:-9%;width:52%;opacity:.48}.section{padding-top:80px;padding-bottom:80px}.products{grid-template-columns:1fr 1fr;gap:12px}.product-image{height:240px}.product-info{padding:16px}.product-info h3{font-size:24px}.product .ask{font-size:9px;padding:12px 8px}.shop-tools{flex-wrap:wrap;gap:10px}.sort-control{order:3}.shop-count{margin-left:auto}}
+@media(max-width:460px){.products{grid-template-columns:1fr}.product-image{height:300px}.hero-mark{opacity:.25}.hero h1 em{-webkit-text-stroke:.8px #f5d600}.sort-control select{max-width:130px}.category-filters{gap:6px}.filter-chip{padding:10px 12px;font-size:8px}}
