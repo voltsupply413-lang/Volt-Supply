@@ -166,3 +166,22 @@ header.nav a.brand:hover .vs-bolt,
 header.nav a.brand:focus-visible .vs-bolt,
 header.nav a.brand:active .vs-bolt{transform:rotate(-35deg) translate(4px,-4px) scale(1.2) !important;color:#fff !important;text-shadow:0 0 20px #ffd900 !important}
 header.nav a.brand .vs-logo{transition:transform .5s cubic-bezier(.15,.85,.25,1),box-shadow .35s ease,background .35s ease,border-color .35s ease !important}
+
+
+/* CATEGORY SELECTOR — clean editorial tiles instead of plain filter buttons */
+.category-bar{margin:0 0 32px;padding:22px 0 25px;border-top:1px solid #29261b;border-bottom:1px solid #29261b}
+.category-label{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px;color:#777;font-size:9px;font-weight:800;letter-spacing:2.5px}
+.category-label i{font-style:normal;color:#f5d600;font-size:17px}
+.category-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0}
+.filter-chip{min-height:65px;display:flex;align-items:center;gap:12px;text-align:left;padding:15px 17px;background:linear-gradient(135deg,#151515,#0c0c0c);border:1px solid #29261d;color:#e5e2d8;font:700 13px Inter,Arial,sans-serif;letter-spacing:.1px;position:relative;overflow:hidden;transition:background .22s,border-color .22s,color .22s,transform .22s}
+.filter-chip:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#f5d600;transform:scaleY(0);transform-origin:bottom;transition:transform .22s}
+.filter-chip .chip-index{font:700 10px 'Barlow Condensed',sans-serif;color:#777;letter-spacing:1px}
+.filter-chip .chip-arrow{margin-left:auto;color:#8b812f;font-size:16px;opacity:.55;transition:transform .22s,opacity .22s}
+.filter-chip:hover{transform:translateY(-2px);background:#1b190e;border-color:#6b5b13;color:#fff}
+.filter-chip:hover:before,.filter-chip.active:before{transform:scaleY(1)}
+.filter-chip:hover .chip-arrow,.filter-chip.active .chip-arrow{opacity:1;transform:translate(2px,-2px);color:#080808}
+.filter-chip.active{background:#f5d600;border-color:#f5d600;color:#080808;box-shadow:0 6px 22px #f5d60018}
+.filter-chip.active .chip-index{color:#554900}
+.filter-chip.active .chip-arrow{color:#080808}
+@media(max-width:750px){.category-bar{padding:18px 0 20px;margin-bottom:25px}.category-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.filter-chip{min-height:58px;padding:13px 14px;font-size:12px}}
+@media(max-width:420px){.filter-chip{gap:9px}.filter-chip .chip-index{font-size:9px}.filter-chip .chip-arrow{font-size:14px}}
