@@ -151,3 +151,18 @@ body{background:#070707}
 .brand:hover .vs-bolt,.brand:focus-visible .vs-bolt{transform:rotate(-24deg) translate(2px,-2px);text-shadow:0 0 14px #ffd900;transition:transform .42s cubic-bezier(.2,.8,.2,1),text-shadow .3s ease}
 .brand .vs-bolt{transition:transform .42s cubic-bezier(.2,.8,.2,1),text-shadow .3s ease}
 @media(prefers-reduced-motion:reduce){.vs-logo,.brand .vs-bolt{transition:none}}
+
+
+/* Stronger logo hover tilt, with cache-proof stylesheet refresh */
+header.nav a.brand:hover .vs-logo,
+header.nav a.brand:focus-visible .vs-logo,
+header.nav a.brand:active .vs-logo{
+  transform:rotate(-22deg) skewX(-8deg) scale(1.18) !important;
+  border-color:#fff2a6 !important;
+  background:#201900 !important;
+  box-shadow:0 0 32px #f5d60099,0 10px 0 #8e780b !important;
+}
+header.nav a.brand:hover .vs-bolt,
+header.nav a.brand:focus-visible .vs-bolt,
+header.nav a.brand:active .vs-bolt{transform:rotate(-35deg) translate(4px,-4px) scale(1.2) !important;color:#fff !important;text-shadow:0 0 20px #ffd900 !important}
+header.nav a.brand .vs-logo{transition:transform .5s cubic-bezier(.15,.85,.25,1),box-shadow .35s ease,background .35s ease,border-color .35s ease !important}
