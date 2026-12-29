@@ -12,39 +12,13 @@ renderProducts();search.addEventListener("input",()=>renderProducts(search.value
 const modal=document.getElementById("modal"),title=document.getElementById("modal-title");function closeModal(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true")}document.querySelector(".close").addEventListener("click",closeModal);modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
 const menu=document.querySelector(".menu"),nav=document.querySelector(".nav nav");menu.addEventListener("click",()=>{const shown=nav.classList.toggle("show");menu.setAttribute("aria-expanded",String(shown))});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("show")));document.addEventListener("keydown",e=>{if(e.key==="Escape"){openBag(false);closeModal();nav.classList.remove("show")}});document.getElementById("year").textContent=new Date().getFullYear();
 
-/* EXTRA STORE INTERACTIVITY: scroll progress, reveal-on-scroll, and About carousel controls */
-document.addEventListener("DOMContentLoaded",()=>{
-  const progress=document.createElement("div");progress.className="reading-progress";progress.setAttribute("aria-hidden","true");document.body.appendChild(progress);
-  const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?Math.min(100,scrollY/max*100):0)+"%"};addEventListener("scroll",updateProgress,{passive:true});addEventListener("resize",updateProgress);updateProgress();
-  const revealTargets=document.querySelectorAll(".section-head,.product,.about-intro,.about-slide,.reviews-feature,.contact h2,.contact .socials");
-  revealTargets.forEach(el=>el.classList.add("volt-reveal"));
-  if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target)}}),{threshold:.12});revealTargets.forEach(el=>observer.observe(el))}else revealTargets.forEach(el=>el.classList.add("is-visible"));
-  const track=document.querySelector(".about-track");
-  if(track){const controls=document.createElement("div");controls.className="about-controls";controls.innerHTML='<button type="button" aria-label="Previous About panel">←</button><span class="about-position" aria-live="polite">01 / 03</span><button type="button" aria-label="Next About panel">→</button>';track.before(controls);const slides=[...track.querySelectorAll(".about-slide")],prev=controls.querySelector("button:first-child"),next=controls.querySelector("button:last-child"),label=controls.querySelector(".about-position");const active=()=>Math.max(0,slides.findIndex(s=>s.offsetLeft-track.offsetLeft-track.scrollLeft<track.clientWidth*.45&&s.offsetLeft-track.offsetLeft-track.scrollLeft>-s.offsetWidth*.5));const sync=()=>{const i=Math.min(slides.length-1,active());label.textContent=String(i+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");prev.disabled=i===0;next.disabled=i===slides.length-1};prev.addEventListener("click",()=>track.scrollBy({left:-track.clientWidth*.85,behavior:"smooth"}));next.addEventListener("click",()=>track.scrollBy({left:track.clientWidth*.85,behavior:"smooth"}));track.addEventListener("scroll",sync,{passive:true});sync()}
-});
 
-/* Scroll-triggered reveal animation that replays in either direction */
-document.addEventListener("DOMContentLoaded",()=>{
-  const targets=document.querySelectorAll(".section-head,.product,.about-intro,.about-slide,.reviews-head,.reviews-feature,.reviews-foot,.contact .eyebrow,.contact h2,.contact>p,.contact .socials");
-  targets.forEach(el=>{el.classList.add("scroll-pop");});
-  if(!("IntersectionObserver" in window)){targets.forEach(el=>el.classList.add("scroll-pop-in"));return;}
-  const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
-    entry.target.classList.toggle("scroll-pop-in",entry.isIntersecting);
-  }),{threshold:.14,rootMargin:"0px 0px -35px 0px"});
-  targets.forEach(el=>io.observe(el));
-});
-
-
-/* FIXED SCROLL REVEAL: initialize once, support dynamically filtered products, replay both directions. */
+/* Single scroll-pop observer: replay on every enter/exit; includes products rendered later. */
 (()=>{
-  const selector=".section-head,.product,.about-intro,.about-slide,.reviews-head,.reviews-feature,.reviews-foot,.contact .eyebrow,.contact h2,.contact>p,.contact .socials";
-  document.querySelectorAll(".volt-reveal").forEach(el=>el.classList.remove("volt-reveal","is-visible"));
-  if(!("IntersectionObserver" in window)){document.querySelectorAll(selector).forEach(el=>el.classList.add("scroll-pop-in"));return;}
-  const popObserver=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>entry.target.classList.toggle("scroll-pop-in",entry.isIntersecting));
-  },{threshold:0.08,rootMargin:"0px 0px -10px 0px"});
-  const watch=el=>{if(!el.classList.contains("scroll-pop"))el.classList.add("scroll-pop");popObserver.observe(el)};
-  document.querySelectorAll(selector).forEach(watch);
-  const productGrid=document.getElementById("products");
-  if(productGrid)new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===1){if(node.matches(selector))watch(node);node.querySelectorAll(selector).forEach(watch)}}))).observe(productGrid,{childList:true});
+ const selector=".section-head,.product,.about-intro,.about-slide,.reviews-head,.reviews-feature,.reviews-foot,.contact .eyebrow,.contact h2,.contact>p,.contact .socials";
+ const reveal=el=>{el.classList.add("scroll-pop");observer.observe(el)};
+ if(!("IntersectionObserver" in window)){document.querySelectorAll(selector).forEach(el=>el.classList.add("scroll-pop","scroll-pop-in"));return;}
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{entry.target.classList.toggle("scroll-pop-in",entry.isIntersecting)}),{threshold:0.03,rootMargin:"0px 0px 0px 0px"});
+ document.querySelectorAll(selector).forEach(reveal);
+ const grid=document.getElementById("products");if(grid)new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType!==1)return;if(node.matches(selector))reveal(node);node.querySelectorAll(selector).forEach(reveal)}))).observe(grid,{childList:true});
 })();
