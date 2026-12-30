@@ -542,3 +542,19 @@ footer{border-top-color:#ffffff12}
 .detail-image img{mix-blend-mode:normal!important;filter:drop-shadow(0 10px 10px #0005)!important;background:transparent!important}
 .product-image{background:#484848!important}
 .detail-image{background:#484848!important}
+
+
+/* Cousin-inspired product photo studio: restrained charcoal lighting, item colors untouched */
+.product-image,.detail-image{
+  background:radial-gradient(ellipse at 50% 38%,#626262 0%,#4b4b4b 48%,#303030 100%)!important;
+  background-color:#484848!important;
+}
+.product-image img,.detail-image img{
+  mix-blend-mode:normal!important;
+  filter:none!important;
+  object-fit:contain!important;
+  width:100%!important;
+  height:100%!important;
+}
+.product-image img{padding:10px!important}
+.detail-image img{padding:14px!important}
