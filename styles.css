@@ -500,3 +500,9 @@ footer{border-top-color:#ffffff12}
 .detail-description{white-space:pre-line}
 @media(max-width:650px){.product-detail-content{grid-template-columns:1fr;gap:18px}.detail-image{min-height:220px;max-height:65vw}.detail-info h2{font-size:30px}.product-detail-panel{padding:22px}}
 @media(prefers-reduced-motion:reduce){.detail-image img{transition:none;transform:none}.detail-image:hover img{transform:none}}
+
+/* Blend the product photo's white studio background into the dark Volt tile */
+.product-image img{mix-blend-mode:multiply;background:transparent}
+.detail-image img{mix-blend-mode:multiply;background:transparent}
+.product-image{background:#090909!important}
+.detail-image{background:radial-gradient(ellipse at 45% 35%,#30270a,#090909 72%)!important}
