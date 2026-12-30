@@ -535,3 +535,10 @@ footer{border-top-color:#ffffff12}
 .product-image img{background-color:#484848!important;mix-blend-mode:multiply!important;filter:contrast(1.1)!important}
 .detail-image{background:#484848!important;background-color:#484848!important}
 .detail-image img{background-color:#484848!important;mix-blend-mode:multiply!important;filter:contrast(1.1) drop-shadow(0 10px 10px #0005)!important}
+
+
+/* PRODUCT PHOTO FIX: keep sunglasses' original colors; charcoal gray frame behind image only */
+.product-image img{mix-blend-mode:normal!important;filter:none!important;background:transparent!important}
+.detail-image img{mix-blend-mode:normal!important;filter:drop-shadow(0 10px 10px #0005)!important;background:transparent!important}
+.product-image{background:#484848!important}
+.detail-image{background:#484848!important}
