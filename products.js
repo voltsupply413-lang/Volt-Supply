@@ -2,10 +2,17 @@
 window.VOLT_PRODUCTS = [
   {
     name: "UGG Tasman Suede Slippers",
-    description: "Classic chestnut-brown UGG Tasman slip-on slippers with a soft plush fleece lining, suede upper, and durable textured rubber outsole. Cozy everyday comfort with an easy slip-on fit. Photos show the pair from multiple angles.",
+    description: "Classic chestnut-brown UGG Tasman slip-on slippers with a soft plush fleece lining, suede upper, and durable textured rubber outsole. Cozy everyday comfort with an easy slip-on fit.",
     price: "$36",
     quantity: 1,
-    category: "shoes"
+    category: "shoes",
+    image: "assets/ugg-tasman-01-side.webp",
+    images: [
+      "assets/ugg-tasman-01-side.webp",
+      "assets/ugg-tasman-02-pair-top.webp",
+      "assets/ugg-tasman-03-sole.webp",
+      "assets/ugg-tasman-04-angled-pair.webp"
+    ]
   },
   {
     name: "CHANEL Irregular Two Tone Black & Pink Sunglasses",
