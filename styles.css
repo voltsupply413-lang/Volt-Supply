@@ -506,3 +506,11 @@ footer{border-top-color:#ffffff12}
 .detail-image img{mix-blend-mode:multiply;background:transparent}
 .product-image{background:#090909!important}
 .detail-image{background:radial-gradient(ellipse at 45% 35%,#30270a,#090909 72%)!important}
+
+/* Reviews section and navigation link */
+.reviews{border-top:1px solid #28261b;background:linear-gradient(135deg,#0a0a0a,#121005)}
+.reviews-empty{max-width:720px;margin:0 auto;text-align:center;padding:35px 24px;border:1px solid #403711;background:radial-gradient(ellipse at top,#f5d6000d,transparent 65%),#0a0a0a}
+.reviews-stars{color:#f5d600;letter-spacing:5px;font-size:20px}
+.reviews-empty h3{font:800 30px 'Barlow Condensed',sans-serif;margin:18px 0 10px}
+.reviews-empty p{color:#aaa;font-size:13px;line-height:1.7}
+.nav nav a[href="#reviews"]{color:#f5d600}
