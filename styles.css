@@ -528,3 +528,10 @@ footer{border-top-color:#ffffff12}
 .product-image img{background-color:#d1d1d1!important;mix-blend-mode:multiply!important;filter:contrast(1.08)!important}
 .detail-image{background:#d1d1d1!important; background-color:#d1d1d1!important}
 .detail-image img{background-color:#d1d1d1!important;mix-blend-mode:multiply!important;filter:contrast(1.08) drop-shadow(0 10px 10px #0003)!important}
+
+
+/* PRODUCT IMAGE BACKDROP — charcoal gray studio background, no lightning */
+.product-image{background:#484848!important;background-color:#484848!important}
+.product-image img{background-color:#484848!important;mix-blend-mode:multiply!important;filter:contrast(1.1)!important}
+.detail-image{background:#484848!important;background-color:#484848!important}
+.detail-image img{background-color:#484848!important;mix-blend-mode:multiply!important;filter:contrast(1.1) drop-shadow(0 10px 10px #0005)!important}
