@@ -514,3 +514,9 @@ footer{border-top-color:#ffffff12}
 .reviews-empty h3{font:800 30px 'Barlow Condensed',sans-serif;margin:18px 0 10px}
 .reviews-empty p{color:#aaa;font-size:13px;line-height:1.7}
 .nav nav a[href="#reviews"]{color:#f5d600}
+
+/* FIX: gray studio photo field keeps dark eyewear visible; multiply blends white image backdrop into gray */
+.product-image{background:#c9c9c9!important}
+.product-image img{mix-blend-mode:multiply!important;filter:contrast(1.12) brightness(1.08)!important}
+.detail-image{background:#c9c9c9!important}
+.detail-image img{mix-blend-mode:multiply!important;filter:contrast(1.12) brightness(1.08) drop-shadow(0 12px 12px #0004)!important}
