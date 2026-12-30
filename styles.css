@@ -438,3 +438,53 @@ footer{border-top-color:#ffffff12}
 @media(max-width:900px){.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
 @media(max-width:650px){.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-image{aspect-ratio:1/1.05}.product-info{padding:11px}.product-info h3{font-size:17px;line-height:1.12}.product-info .price{font-size:12px;margin-top:7px}.product .ask:not(.add-to-bag){min-height:36px;padding:9px 5px;font-size:8px;letter-spacing:.4px}}
 @media(max-width:390px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}.product-image{height:auto;aspect-ratio:1/1.08}.product-info{padding:10px}.product-info h3{font-size:15px}.product .ask:not(.add-to-bag){font-size:8px}}
+
+
+/* VOLT PRODUCT TILE ATMOSPHERE — subtle moving gold energy behind item cards */
+.product{
+  isolation:isolate;
+  background:#090909;
+  border-color:#30280b;
+  box-shadow:inset 0 0 0 1px #f5d60008;
+}
+.product:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.85;
+  background:
+    radial-gradient(ellipse at 18% 12%,#f5d60020 0%,transparent 42%),
+    radial-gradient(ellipse at 90% 85%,#b99b0018 0%,transparent 38%),
+    repeating-linear-gradient(125deg,transparent 0 42px,#f5d60006 43px,#f5d60006 44px,transparent 46px 86px);
+  background-size:140% 140%;
+  animation:volt-product-glow 9s ease-in-out infinite alternate;
+}
+.product:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.45;
+  background:linear-gradient(115deg,transparent 20%,#f5d6000a 43%,#f5d60018 50%,#f5d60006 57%,transparent 78%);
+  transform:translateX(-110%);
+  animation:volt-product-sweep 11s ease-in-out infinite;
+}
+.product-image,.product-info{position:relative;z-index:1}
+.product-image{background:linear-gradient(145deg,#151307,#080808 62%,#1b1603)}
+.product-info{background:linear-gradient(180deg,#0c0c0cdd,#090909f2)}
+.product:hover{border-color:#6c5910;box-shadow:0 12px 30px #0008,inset 0 0 25px #f5d60008}
+@keyframes volt-product-glow{
+  0%{background-position:0% 0%;filter:brightness(.85)}
+  100%{background-position:100% 100%;filter:brightness(1.15)}
+}
+@keyframes volt-product-sweep{
+  0%,25%{transform:translateX(-110%);opacity:0}
+  45%{opacity:.45}
+  70%,100%{transform:translateX(110%);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .product:before,.product:after{animation:none!important}
+}
