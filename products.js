@@ -1,6 +1,20 @@
 // Volt Supply product listings
 window.VOLT_PRODUCTS = [
   {
+    name: "UGG Tasman Suede Slippers",
+    description: "Classic chestnut-brown UGG Tasman slip-on slippers with a soft plush fleece lining, suede upper, and durable textured rubber outsole. Cozy everyday comfort with an easy slip-on fit. Photos show the pair from multiple angles.",
+    price: "$36",
+    quantity: 1,
+    category: "shoes",
+    image: "ADD_UPLOADED_PHOTO_1_HERE",
+    images: [
+      "ADD_UPLOADED_PHOTO_1_HERE",
+      "ADD_UPLOADED_PHOTO_2_HERE",
+      "ADD_UPLOADED_PHOTO_3_HERE",
+      "ADD_UPLOADED_PHOTO_4_HERE"
+    ]
+  },
+  {
     name: "CHANEL Irregular Two Tone Black & Pink Sunglasses",
     description: "Black frame, pink temples, and dark grey lenses. Stylish statement eyewear.",
     price: "$75",
